@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# tooling
+.claude/
+
+# unrelated projects living in this folder (not part of the portfolio)
+/motor-kia-parts/
+/design/
+/design.tar
+/design_dl/
+/design_fetch.html
