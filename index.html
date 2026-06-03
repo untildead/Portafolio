@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ángel Ortiz — Portfolio 2025–2026</title>
+<meta name="description" content="Ángel Ortiz — Systems & Computer Engineering. I build digital products where clean code, useful data and visual taste work together.">
+<meta name="theme-color" content="#f4f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pinyon+Script&family=Noto+Sans+JP:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="lock">
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============== PRELOADER ============== -->
+<div id="preloader" role="status" aria-live="polite" aria-label="Loading">
+  <div class="pre-stage">
+    <div class="pre-cat-track">
+      <div class="pre-cat" id="preCat">
+        <video class="pre-cat-vid" src="assets/cat-walk.mp4" poster="assets/cat-poster.png"
+               autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      </div>
+    </div>
+    <div class="pre-bar"><div class="pre-bar-fill" id="preFill"></div></div>
+    <div class="pre-meta">
+      <span class="lbl">Loading</span>
+      <span class="pct" id="prePct">0</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============== HEADER ============== -->
+<header class="site-head" id="siteHead">
+  <a href="#hero" class="brand">ÁNGEL ORTIZ</a>
+  <nav class="nav-desktop" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#capabilities">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navOverlay" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- ============== MOBILE NAV OVERLAY ============== -->
+<div class="nav-overlay" id="navOverlay" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#about"><span class="i">01</span> About</a>
+    <a href="#capabilities"><span class="i">02</span> Work</a>
+    <a href="#projects"><span class="i">03</span> Projects</a>
+    <a href="#contact"><span class="i">04</span> Contact</a>
+  </nav>
+  <div class="nav-overlay-foot">Ángel Ortiz — Portfolio · First Edition</div>
+</div>
+
+<!-- ============== HERO ============== -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-top">
+      <div class="hero-years hr">2025 <span class="dash">—</span> 2026</div>
+    </div>
+
+    <div class="hero-wordmark">
+      <div class="hero-portfolio hr">Portfolio</div>
+      <div class="hero-jp hr">ポートフォリオ</div>
+    </div>
+
+    <div class="hero-mid">
+      <div class="hero-tags hr">
+        <span>Fullstack</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>Data Science</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span>Design Systems</span>
+      </div>
+
+      <div class="eyes-frame hr" id="eyesFrame" aria-hidden="true">
+        <video src="assets/eyes.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <div class="scan"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== BLACK TRANSITION ============== -->
+<section id="transition" aria-label="Statement">
+  <div class="tr-sticky">
+    <div class="tr-inner">
+      <p class="tr-line" id="trLine"></p>
+      <div class="tr-tag">Code · Data · Design</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section id="about" class="section">
+  <div class="wrap about-grid">
+    <div class="about-portrait" id="aboutPortrait">
+      <img src="assets/portrait.png" alt="Illustrated side profile of Ángel Ortiz" loading="lazy">
+    </div>
+    <div class="about-copy" id="aboutCopy">
+      <span class="about-rule" aria-hidden="true"></span>
+      <h2 class="about-hello">
+        <span class="line"><span>Hello!</span></span>
+        <span class="line"><span>I'm Ángel Ortiz</span></span>
+      </h2>
+      <p class="about-lead"><span class="mask"><span>I'm a Systems and Computer Engineering professional from Colombia. I build digital products where clean code, useful data and visual taste work together.</span></span></p>
+      <p class="about-body"><span class="mask"><span>I like cats, thoughtful interfaces and things that simply look and work beautifully. My work lives between fullstack development, data, automation and design systems.</span></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WHAT I DO ============== -->
+<section id="capabilities" class="section">
+  <div class="wrap">
+    <div class="cap-head">
+      <h2 class="cap-title r">What I do</h2>
+    </div>
+    <div class="cap-list">
+      <div class="cap-row r" tabindex="0">
+        <span class="num">01</span>
+        <div class="cap-body">
+          <span class="name">Fullstack Development</span>
+          <span class="detail">Interfaces, APIs and scalable web products.</span>
+        </div>
+        <div class="cap-tags"><span>React</span><span>Next</span><span>APIs</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">02</span>
+        <div class="cap-body">
+          <span class="name">Data Analysis</span>
+          <span class="detail">Cleaning, structuring and transforming raw information.</span>
+        </div>
+        <div class="cap-tags"><span>Python</span><span>Pandas</span><span>SQL</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">03</span>
+        <div class="cap-body">
+          <span class="name">Data Science</span>
+          <span class="detail">Models, insights and decision-oriented workflows.</span>
+        </div>
+        <div class="cap-tags"><span>Modeling</span><span>Insight</span><span>Prediction</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">04</span>
+        <div class="cap-body">
+          <span class="name">Marketing</span>
+          <span class="detail">Digital strategy, content systems and conversion thinking.</span>
+        </div>
+        <div class="cap-tags"><span>Strategy</span><span>Content</span><span>Growth</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">05</span>
+        <div class="cap-body">
+          <span class="name">Design Systems</span>
+          <span class="detail">Components, visual rules and consistent product language.</span>
+        </div>
+        <div class="cap-tags"><span>Tokens</span><span>Components</span><span>Scale</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">06</span>
+        <div class="cap-body">
+          <span class="name">Automations</span>
+          <span class="detail">Processes that save time and reduce repetitive work.</span>
+        </div>
+        <div class="cap-tags"><span>Workflows</span><span>Pipelines</span><span>Agents</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">07</span>
+        <div class="cap-body">
+          <span class="name">UX / UI</span>
+          <span class="detail">Clear flows, refined interfaces and interaction detail.</span>
+        </div>
+        <div class="cap-tags"><span>Interaction</span><span>Motion</span><span>Craft</span></div>
+      </div>
+      <div class="cap-row r" tabindex="0">
+        <span class="num">08</span>
+        <div class="cap-body">
+          <span class="name">Business Systems</span>
+          <span class="detail">Internal tools, dashboards and operational platforms.</span>
+        </div>
+        <div class="cap-tags"><span>Tools</span><span>Dashboards</span><span>Operations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TOOLS MARQUEE ============== -->
+<section id="tools" aria-label="Technologies">
+  <div class="marquee-mask">
+    <div class="marquee" id="marquee"></div>
+  </div>
+</section>
+
+<!-- ============== PROJECTS ============== -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="proj-head">
+      <h2 class="cap-title r">Selected<br>Projects</h2>
+      <div class="proj-index r d1">Archive · 2025—2026<br>Four of many</div>
+    </div>
+    <div class="proj-list">
+      <article class="proj-row r" data-preview="Data Governance">
+        <span class="pnum">01</span>
+        <div class="proj-main">
+          <h3 class="ptitle">Medical Data Governance <span class="arrow" aria-hidden="true">↗</span></h3>
+          <div class="proj-bottom">
+            <div class="proj-tags"><span>Data</span><span>Python</span><span>Automation</span></div>
+            <p class="proj-desc">A governance layer turning fragmented clinical data into trusted, auditable systems.</p>
+          </div>
+        </div>
+      </article>
+      <article class="proj-row r" data-preview="Aro Studio">
+        <span class="pnum">02</span>
+        <div class="proj-main">
+          <h3 class="ptitle">Aro Software Studio <span class="arrow" aria-hidden="true">↗</span></h3>
+          <div class="proj-bottom">
+            <div class="proj-tags"><span>Web</span><span>Brand</span><span>Frontend</span></div>
+            <p class="proj-desc">Identity and product surface for a studio building software with intent.</p>
+          </div>
+        </div>
+      </article>
+      <article class="proj-row r" data-preview="Motor Kia Parts">
+        <span class="pnum">03</span>
+        <div class="proj-main">
+          <h3 class="ptitle">Motor Kia Parts <span class="arrow" aria-hidden="true">↗</span></h3>
+          <div class="proj-bottom">
+            <div class="proj-tags"><span>E-commerce</span><span>UX</span><span>Catalog System</span></div>
+            <p class="proj-desc">A catalog system that makes thousands of parts searchable, fast and human.</p>
+          </div>
+        </div>
+      </article>
+      <article class="proj-row r" data-preview="Visual System">
+        <span class="pnum">04</span>
+        <div class="proj-main">
+          <h3 class="ptitle">Portfolio Visual System <span class="arrow" aria-hidden="true">↗</span></h3>
+          <div class="proj-bottom">
+            <div class="proj-tags"><span>Identity</span><span>Motion</span><span>Interaction</span></div>
+            <p class="proj-desc">The system you're reading now — typography, rhythm and motion as one language.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="proj-preview" id="projPreview" aria-hidden="true"><div class="ph"><span id="projPreviewLabel">Preview</span></div></div>
+</section>
+
+<!-- ============== PHILOSOPHY ============== -->
+<section id="philosophy" aria-label="Philosophy">
+  <div class="wrap">
+    <div class="eyebrow phil-eyebrow r">Philosophy / 哲学</div>
+    <h2 class="phil-statement" id="philStatement">
+      <span class="pline">I don't build generic websites.</span>
+      <span class="pline">I build <em>visual systems</em> <span class="muted">with intention, rhythm and structure.</span></span>
+    </h2>
+    <div class="phil-foot r d2">
+      <span>No templates · No noise</span>
+      <span>Authored, not assembled</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="eyebrow contact-eyebrow r">Contact / 連絡</div>
+    <h2 class="contact-cta r d1">Let's build something <em>memorable.</em></h2>
+    <p class="contact-sub r d2">Leave your email and I'll get in touch. Open to thoughtful collaborations, digital products and creative systems.</p>
+
+    <form class="contact-form r d2" id="contactForm" novalidate>
+      <label class="sr-only" for="emailInput">Your email address</label>
+      <input type="email" id="emailInput" name="email" inputmode="email" autocomplete="email"
+             placeholder="you@email.com" required aria-describedby="contactStatus">
+      <button type="submit" class="contact-send">
+        <span>Get in touch</span>
+        <span class="arr" aria-hidden="true">↗</span>
+      </button>
+    </form>
+    <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+
+    <div class="contact-links r d3">
+      <a class="c-link" href="mailto:angel.ortiz102878@gmail.com">
+        <span class="k">Email</span><span class="v">angel.ortiz102878@gmail.com <span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="c-link" href="https://github.com/untildead" target="_blank" rel="noopener">
+        <span class="k">GitHub</span><span class="v">@untildead <span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="c-link" href="https://www.linkedin.com/in/angel0rtiz" target="_blank" rel="noopener">
+        <span class="k">LinkedIn</span><span class="v">in/angel0rtiz <span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CLOSING ============== -->
+<footer id="closing">
+  <div class="closing-top">
+    <div class="closing-phrase" id="closingPhrase">
+      <span class="cl-line"><span>Made with curiosity,</span></span>
+      <span class="cl-line"><span>systems &amp; feeling.</span></span>
+    </div>
+  </div>
+  <div class="closing-img r">
+    <img src="assets/closing.png" alt="A cat resting against a tattooed hand" loading="lazy">
+  </div>
+  <div class="closing-foot">
+    <span>Ángel Ortiz — Portfolio</span>
+    <span>Built with care</span>
+    <button class="to-top" id="toTop" type="button">↑ Back to top</button>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
