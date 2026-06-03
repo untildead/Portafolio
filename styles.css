@@ -256,8 +256,7 @@ body.nav-open .nav-overlay{opacity:1;visibility:visible;transform:none}
 }
 .about-portrait img{
   width:104%;max-width:none;height:auto;
-  filter:contrast(1.04);
-  mix-blend-mode:multiply;transform:translateZ(0);
+  transform:translateZ(0);   /* paper background is baked into the asset — no blend needed */
 }
 .about-copy{position:relative;padding:clamp(20px,5vh,60px) 0}
 .about-rule{display:none}
@@ -359,7 +358,19 @@ body.nav-open .nav-overlay{opacity:1;visibility:visible;transform:none}
 /* =========================================================
    PROJECTS
    ========================================================= */
-#projects{background:var(--paper)}
+#projects{background:var(--paper);position:relative;overflow:hidden}
+/* 21st-style atmospheric smoke — scoped to this section only, very subtle */
+.proj-smoke{
+  position:absolute;inset:0;width:100%;height:100%;z-index:0;
+  pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+}
+.proj-smoke.is-fallback{
+  opacity:1;mix-blend-mode:normal;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(12,11,10,.05), transparent 60%),
+    radial-gradient(90% 70% at 80% 100%, rgba(12,11,10,.04), transparent 55%);
+}
+#projects .wrap{position:relative;z-index:1}
 .proj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,52px)}
 .proj-index{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.24em;color:var(--gray);text-align:right;line-height:1.8}
 .proj-list{border-top:1px solid var(--line-2)}
@@ -383,19 +394,33 @@ body.nav-open .nav-overlay{opacity:1;visibility:visible;transform:none}
   transition:.4s var(--ease);
 }
 .proj-desc{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--gray);max-width:40ch;text-align:right}
+
+/* link row + placeholder ("soon") rows */
+a.proj-row{cursor:pointer}
+.proj-row--soon{opacity:.6}
+.proj-row--soon .ptitle{color:var(--gray);font-weight:700}
+.proj-row--soon .pnum{color:var(--gray-2)}
+.proj-row--soon .proj-tags span{border-style:dashed;color:var(--gray)}
+
 /* hover preview */
 .proj-preview{
-  position:fixed;top:0;left:0;width:300px;height:200px;z-index:90;pointer-events:none;
+  position:fixed;top:0;left:0;width:340px;height:226px;z-index:90;pointer-events:none;
   opacity:0;transform:translate(-50%,-50%) scale(.86);transition:opacity .4s var(--ease),transform .5s var(--ease);
   border:1px solid var(--ink);overflow:hidden;background:var(--paper-2);
   box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
 }
 .proj-preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.proj-preview img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  opacity:0;transition:opacity .3s var(--ease);
+}
+.proj-preview.has-img img{opacity:1}
 .proj-preview .ph{
-  width:100%;height:100%;
-  background-image:repeating-linear-gradient(45deg,rgba(12,11,10,.08) 0 9px,transparent 9px 18px);
+  position:absolute;inset:0;width:100%;height:100%;
+  background-image:repeating-linear-gradient(45deg,rgba(12,11,10,.06) 0 9px,transparent 9px 18px);
   display:flex;align-items:center;justify-content:center;
 }
+.proj-preview.has-img .ph{display:none}
 .proj-preview .ph span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.24em;color:var(--gray)}
 @media(hover:hover){
   .proj-row:hover{background:var(--paper-2)}
