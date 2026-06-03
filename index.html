@@ -6,6 +6,10 @@
 <title>Ángel Ortiz — Portfolio 2025–2026</title>
 <meta name="description" content="Ángel Ortiz — Systems & Computer Engineering. I build digital products where clean code, useful data and visual taste work together.">
 <meta name="theme-color" content="#f4f2ec">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="shortcut icon" href="assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pinyon+Script&family=Noto+Sans+JP:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,7 +25,8 @@
     <div class="pre-cat-track">
       <div class="pre-cat" id="preCat">
         <video class="pre-cat-vid" src="assets/cat-walk.mp4" poster="assets/cat-poster.png"
-               autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+               autoplay loop muted playsinline preload="auto" aria-hidden="true"
+               disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
       </div>
     </div>
     <div class="pre-bar"><div class="pre-bar-fill" id="preFill"></div></div>
@@ -79,7 +84,8 @@
       </div>
 
       <div class="eyes-frame hr" id="eyesFrame" aria-hidden="true">
-        <video src="assets/eyes.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video src="assets/eyes.mp4" autoplay muted loop playsinline preload="auto"
+               disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
         <div class="scan"></div>
       </div>
     </div>
@@ -198,23 +204,26 @@
 
 <!-- ============== PROJECTS ============== -->
 <section id="projects" class="section">
+  <canvas class="proj-smoke" id="projSmoke" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="proj-head">
       <h2 class="cap-title r">Selected<br>Projects</h2>
-      <div class="proj-index r d1">Archive · 2025—2026<br>Four of many</div>
+      <div class="proj-index r d1">Selected work<br>2025 — 2026</div>
     </div>
     <div class="proj-list">
-      <article class="proj-row r" data-preview="Data Governance">
+      <article class="proj-row r" data-preview="Medical Data Governance" data-preview-img="assets/preview-medical.png">
         <span class="pnum">01</span>
         <div class="proj-main">
-          <h3 class="ptitle">Medical Data Governance <span class="arrow" aria-hidden="true">↗</span></h3>
+          <h3 class="ptitle">Medical Data Governance</h3>
           <div class="proj-bottom">
             <div class="proj-tags"><span>Data</span><span>Python</span><span>Automation</span></div>
             <p class="proj-desc">A governance layer turning fragmented clinical data into trusted, auditable systems.</p>
           </div>
         </div>
       </article>
-      <article class="proj-row r" data-preview="Aro Studio">
+
+      <a class="proj-row proj-row--link r" href="https://aro-two.vercel.app" target="_blank" rel="noopener noreferrer"
+         data-preview="Aro Software Studio" data-preview-img="assets/preview-aro.png">
         <span class="pnum">02</span>
         <div class="proj-main">
           <h3 class="ptitle">Aro Software Studio <span class="arrow" aria-hidden="true">↗</span></h3>
@@ -223,30 +232,35 @@
             <p class="proj-desc">Identity and product surface for a studio building software with intent.</p>
           </div>
         </div>
-      </article>
-      <article class="proj-row r" data-preview="Motor Kia Parts">
+      </a>
+
+      <article class="proj-row proj-row--soon r" data-preview="In progress">
         <span class="pnum">03</span>
         <div class="proj-main">
-          <h3 class="ptitle">Motor Kia Parts <span class="arrow" aria-hidden="true">↗</span></h3>
+          <h3 class="ptitle">Currently in progress</h3>
           <div class="proj-bottom">
-            <div class="proj-tags"><span>E-commerce</span><span>UX</span><span>Catalog System</span></div>
-            <p class="proj-desc">A catalog system that makes thousands of parts searchable, fast and human.</p>
+            <div class="proj-tags"><span>Case study</span></div>
+            <p class="proj-desc">A new case study is being built.</p>
           </div>
         </div>
       </article>
-      <article class="proj-row r" data-preview="Visual System">
+
+      <article class="proj-row proj-row--soon r" data-preview="Next case study">
         <span class="pnum">04</span>
         <div class="proj-main">
-          <h3 class="ptitle">Portfolio Visual System <span class="arrow" aria-hidden="true">↗</span></h3>
+          <h3 class="ptitle">Next case study</h3>
           <div class="proj-bottom">
-            <div class="proj-tags"><span>Identity</span><span>Motion</span><span>Interaction</span></div>
-            <p class="proj-desc">The system you're reading now — typography, rhythm and motion as one language.</p>
+            <div class="proj-tags"><span>Soon</span></div>
+            <p class="proj-desc">More selected work will be added soon.</p>
           </div>
         </div>
       </article>
     </div>
   </div>
-  <div class="proj-preview" id="projPreview" aria-hidden="true"><div class="ph"><span id="projPreviewLabel">Preview</span></div></div>
+  <div class="proj-preview" id="projPreview" aria-hidden="true">
+    <img id="projPreviewImg" alt="">
+    <div class="ph"><span id="projPreviewLabel">Preview</span></div>
+  </div>
 </section>
 
 <!-- ============== PHILOSOPHY ============== -->
