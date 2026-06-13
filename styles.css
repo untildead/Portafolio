@@ -589,17 +589,21 @@ a.proj-row{cursor:pointer}
   .hero-tags{font-size:11px;letter-spacing:.16em}
 }
 
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto !important}
-  .r,.hr{opacity:1 !important;transform:none !important;transition:none !important}
-  /* marquee + preloader are gentle, finite/looping brand motions kept on by intent */
-  .cap-row .detail{max-height:60px;opacity:1;transform:none;margin-top:8px}
-  .tr-line .w{opacity:1 !important;transform:none !important}
-  .about-rule{transform:none !important}
-  .about-hello .line>span,.about-lead .mask>span,.about-body .mask>span,
-  .phil-statement .pline{opacity:1 !important;transform:none !important}
-  .closing-phrase .cl-line>span{-webkit-mask-position:0 0 !important;mask-position:0 0 !important}
-}
+/* =========================================================
+   NO-JS FAILSAFE
+   The scroll choreography is motion-first and runs for every visitor (see
+   script.js). These rules only apply when JS never adds the .js flag to <html>,
+   so content is never stranded at opacity:0 if the script fails to load.
+   ========================================================= */
+html:not(.js) .r,
+html:not(.js) .hr{opacity:1 !important;transform:none !important}
+html:not(.js) .tr-line .w{opacity:1 !important;transform:none !important}
+html:not(.js) .about-rule{transform:none !important}
+html:not(.js) .about-hello .line>span,
+html:not(.js) .about-lead .mask>span,
+html:not(.js) .about-body .mask>span,
+html:not(.js) .phil-statement .pline{opacity:1 !important;transform:none !important}
+html:not(.js) .closing-phrase .cl-line>span{-webkit-mask-position:0 0 !important;mask-position:0 0 !important}
 
 /* =========================================================
    PAPER GRAIN — extremely subtle depth, light aesthetic kept

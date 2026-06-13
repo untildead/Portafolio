@@ -4,7 +4,16 @@
    ========================================================= */
 (function(){
   "use strict";
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Mark that JS is alive so the no-JS CSS failsafe (which force-reveals every
+     section) steps aside and lets the scripted motion take over. */
+  document.documentElement.classList.add("js");
+  /* Motion-first portfolio: the signature scroll choreography must run on every
+     device. Many Windows desktops report prefers-reduced-motion through the
+     system "animation effects" / performance toggle rather than a deliberate
+     accessibility choice, and honouring it was silently killing every reveal on
+     those machines. Ambient/continuous effects (cursor eye-drift, WebGL smoke)
+     stay gated by capability (pointer + viewport) instead. */
+  const reduce = false;
   const canHover = window.matchMedia("(hover:hover)").matches;
   const hasGSAP = !!(window.gsap);
   if(hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
@@ -89,7 +98,7 @@
   let rxT=0,ryT=0,rx=0,ry=0;        // frame tilt
   let lift=0;                        // scroll parallax lift
 
-  if(!reduce && eyesFrame){
+  if(canHover && eyesFrame){
     window.addEventListener("pointermove",(e)=>{
       const r = eyesFrame.getBoundingClientRect();
       const ex = r.left + r.width/2, ey = r.top + r.height/2;
