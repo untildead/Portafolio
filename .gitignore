@@ -3,8 +3,9 @@
 Thumbs.db
 *.log
 
-# tooling
+# tooling / notas de sesión de agentes (no forman parte del sitio)
 .claude/
+SESSION_CONTEXT.md
 
 # unrelated projects living in this folder (not part of the portfolio)
 /motor-kia-parts/
