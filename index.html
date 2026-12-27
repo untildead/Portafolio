@@ -2,334 +2,258 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ángel Ortiz — Portfolio 2025–2026</title>
-<meta name="description" content="Ángel Ortiz — Systems & Computer Engineering. I build digital products where clean code, useful data and visual taste work together.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ángel Ortiz, AI automation engineer in Bogotá</title>
+<meta name="description" content="Ángel Ortiz turns manual work into software: internal applications, clean data and automated workflows. AI automation engineer in Bogotá and co-founder of HighBuilds.">
 <meta name="theme-color" content="#f4f2ec">
+<link rel="canonical" href="https://untildead.github.io/Portafolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ángel Ortiz, AI automation engineer">
+<meta property="og:description" content="I turn manual work into software. A portrait drawn with 15,439 records, and the work behind it.">
+<meta property="og:url" content="https://untildead.github.io/Portafolio/">
+<meta property="og:image" content="https://untildead.github.io/Portafolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="shortcut icon" href="assets/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pinyon+Script&family=Noto+Sans+JP:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@900&text=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/ink/portrait.bin" as="fetch" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>
+(function (d) {
+  var saved = null;
+  try { saved = localStorage.getItem('motion'); } catch (e) {}
+  d.classList.add('js');
+  if (saved ? saved === 'calm' : matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm');
+})(document.documentElement);
+</script>
 </head>
-<body class="lock">
+<body>
+<a class="skip" href="#work">Skip to the work</a>
 
-<div class="grain" aria-hidden="true"></div>
-
-<!-- ============== PRELOADER ============== -->
-<div id="preloader" role="status" aria-live="polite" aria-label="Loading">
-  <div class="pre-stage">
-    <div class="pre-cat-track">
-      <div class="pre-cat" id="preCat">
-        <video class="pre-cat-vid" src="assets/cat-walk.mp4" poster="assets/cat-poster.png"
-               autoplay loop muted playsinline preload="auto" aria-hidden="true"
-               disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
-      </div>
-    </div>
-    <div class="pre-bar"><div class="pre-bar-fill" id="preFill"></div></div>
-    <div class="pre-meta">
-      <span class="lbl">Loading</span>
-      <span class="pct" id="prePct">0</span>
-    </div>
-  </div>
-</div>
-
-<!-- ============== HEADER ============== -->
-<header class="site-head" id="siteHead">
-  <a href="#hero" class="brand">ÁNGEL ORTIZ</a>
-  <nav class="nav-desktop" aria-label="Primary">
+<header class="head" id="head">
+  <a class="head-name" href="#top">Ángel Ortiz</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#method">Method</a>
     <a href="#about">About</a>
-    <a href="#capabilities">Work</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <a href="#experience">Experience</a>
   </nav>
-  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navOverlay" aria-label="Open menu">
-    <span></span><span></span>
-  </button>
+  <a class="head-cta" href="#contact">Get in touch</a>
 </header>
 
-<!-- ============== MOBILE NAV OVERLAY ============== -->
-<div class="nav-overlay" id="navOverlay" aria-hidden="true">
-  <nav aria-label="Mobile">
-    <a href="#about"><span class="i">01</span> About</a>
-    <a href="#capabilities"><span class="i">02</span> Work</a>
-    <a href="#projects"><span class="i">03</span> Projects</a>
-    <a href="#contact"><span class="i">04</span> Contact</a>
-  </nav>
-  <div class="nav-overlay-foot">Ángel Ortiz — Portfolio · First Edition</div>
-</div>
+<main>
+<!-- Hero: the portrait is drawn with one dot per record -->
+<section class="hero" id="top">
+  <canvas class="ink" id="inkPortrait" aria-hidden="true"></canvas>
+  <div class="hero-intro">
+    <p class="hero-line rise" style="--i:3">I turn manual work into&nbsp;software.</p>
+    <p class="hero-role rise" style="--i:4">AI automation engineer in Bogotá, working with Python, SQL and Claude Code. Co&#8209;founder of HighBuilds.</p>
+    <a class="btn rise" style="--i:5" href="#work">See the work</a>
+  </div>
+  <div class="hero-face" id="face">
+    <img src="assets/portrait.webp" width="700" height="701" alt="Ink portrait of Ángel Ortiz in profile, with curly hair, round glasses and earrings" fetchpriority="high">
+  </div>
+  <p class="hero-jp" lang="ja" aria-hidden="true">ポートフォリオ</p>
+  <div class="hero-note rise" style="--i:6">
+    <p>My portrait in 15,439 dots, one for each record in the master dataset I helped build at&nbsp;Medtronic.</p>
+    <button type="button" class="btn btn--quiet" id="messBtn" hidden>Make a mess</button>
+  </div>
+  <h1 class="hero-name" aria-label="Ángel Ortiz"><span class="mask" aria-hidden="true"><span class="up" style="--i:0">Ángel</span></span> <span class="mask" aria-hidden="true"><span class="up" style="--i:1">Ortiz</span></span></h1>
+</section>
 
-<!-- ============== HERO ============== -->
-<section id="hero">
-  <div class="hero-grid">
-    <div class="hero-top">
-      <div class="hero-years hr">2025 <span class="dash">—</span> 2026</div>
+<!-- Eyes: the band opens like an eyelid -->
+<section class="eyes" id="eyes" aria-label="What I believe">
+  <div class="eyes-stage">
+    <p class="eyes-say eyes-say--a">I build what looks good</p>
+    <div class="eyes-lid" id="lid">
+      <video src="assets/eyes.mp4" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
     </div>
+    <p class="eyes-say eyes-say--b">and works even better.</p>
+  </div>
+</section>
 
-    <div class="hero-wordmark">
-      <div class="hero-portfolio hr">Portfolio</div>
-      <div class="hero-jp hr">ポートフォリオ</div>
+<!-- Work -->
+<section class="work" id="work">
+  <h2 class="big" data-lines><span class="mask"><span class="up">Selected work</span></span></h2>
+
+  <article class="hb grid">
+    <a class="shot hb-main" href="https://highbuilds.com/" target="_blank" rel="noopener" data-open aria-label="Visit highbuilds.com">
+      <img src="assets/work/highbuilds.webp" width="1500" height="937" alt="HighBuilds home page: a hand holds a phone running Kaleina, the AI assistant" loading="lazy" data-drift>
+    </a>
+    <div class="hb-text" data-in>
+      <h3>HighBuilds</h3>
+      <p>The software and AI company I co-founded in December 2025. I work on data, analytics and development.</p>
+      <p>Kaleina, our AI assistant, is the one on the phone.</p>
+      <p><a class="link" href="https://highbuilds.com/" target="_blank" rel="noopener">Visit HighBuilds</a></p>
     </div>
+    <figure class="hb-bos" data-in>
+      <a class="shot" href="https://highbuilds.com/highbos/" target="_blank" rel="noopener" data-open aria-label="See HighBOS"><img src="assets/work/highbos.webp" width="1500" height="937" alt="HighBOS work orders screen with sample data" loading="lazy" data-drift></a>
+      <figcaption><strong>HighBOS</strong> runs a business in one place: clients, quotes, work orders, inventory, invoices and finance.</figcaption>
+    </figure>
+    <figure class="hb-pos" data-in style="--i:1">
+      <a class="shot" href="https://highbuilds.com/highpos/" target="_blank" rel="noopener" data-open aria-label="See HighPOS"><img src="assets/work/highpos.webp" width="1500" height="937" alt="HighPOS sale screen for a café table with sample data" loading="lazy" data-drift></a>
+      <figcaption><strong>HighPOS</strong> is the point of sale for restaurants and cafés.</figcaption>
+    </figure>
+  </article>
 
-    <div class="hero-mid">
-      <div class="hero-tags hr">
-        <span>Fullstack</span>
-        <span class="sep" aria-hidden="true">/</span>
-        <span>Data Science</span>
-        <span class="sep" aria-hidden="true">/</span>
-        <span>Design Systems</span>
+  <article class="med" id="records">
+    <div class="med-in">
+      <div class="med-text">
+        <h3 data-in>Medtronic</h3>
+        <p class="med-num" data-in><span data-count="15439">15,439</span></p>
+        <p class="med-lead" data-in>records in one clean master dataset of healthcare contacts across Latin&nbsp;America.</p>
+        <p data-in>In a team of two, we built the Python tool that integrates, validates and deduplicates them with fixed rules and fuzzy matching. I also built its interface, packaged it as an executable and wrote the data governance document.</p>
+        <dl class="med-facts" data-in>
+          <div><dt>new contacts integrated</dt><dd>14,877</dd></div>
+          <div><dt>deterministic precision</dt><dd>99%</dd></div>
+          <div><dt>recall in duplicate detection</dt><dd>90%+</dd></div>
+        </dl>
+        <p class="small" data-in>Precision and recall measured across 95 test cases.</p>
       </div>
+      <div class="merge" id="merge" role="img" aria-label="Three messy versions of the same contact merge into one clean record">
+        <div class="rec" style="--x:-7%;--r:-3deg"><b>dra. carolina mejia</b><span>carolina.mejia@clinica.example</span><span>+57 300 555 0142</span></div>
+        <div class="rec" style="--x:6%;--r:2.2deg"><b>MEJÍA, Carolina</b><span>CAROLINA.MEJIA@CLINICA.EXAMPLE</span><span>3005550142</span></div>
+        <div class="rec" style="--x:-2%;--r:-1.2deg"><b>Carolina Mejia R.</b><span>no email</span><span>57-300-555-0142</span></div>
+        <div class="rec rec--gold"><b>Carolina Mejía</b><span>carolina.mejia@clinica.example</span><span>+57 300 555 0142</span></div>
+        <p class="small">Invented contact, real problem.</p>
+      </div>
+    </div>
+  </article>
 
-      <div class="eyes-frame hr" id="eyesFrame" aria-hidden="true">
-        <video src="assets/eyes.mp4" autoplay muted loop playsinline preload="auto"
-               disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
-        <div class="scan"></div>
-      </div>
+  <article class="so grid">
+    <div class="so-text" data-in>
+      <h3>SoPhIC</h3>
+      <p>The new platform of the Colombian Society of PhDs and Researchers, live at sophicol.org.</p>
+      <p>It holds the directory, the catalog, the events and an administration panel on PostgreSQL, built with Next.js and TypeScript and covered by automated end-to-end tests.</p>
+      <p>I directed its development with Claude Code and Codex, writing the rules the agents follow on scope, security and testing.</p>
+      <p><a class="link" href="https://sophicol.org/" target="_blank" rel="noopener">Visit sophicol.org</a></p>
+    </div>
+    <a class="shot so-img" href="https://sophicol.org/" target="_blank" rel="noopener" data-open aria-label="Visit sophicol.org">
+      <img src="assets/work/sophic.webp" width="1500" height="937" alt="SoPhIC home page with a dotted map of the Americas linking Colombia to the world" loading="lazy" data-drift>
+    </a>
+  </article>
+
+  <article class="asc">
+    <div class="asc-text" data-in>
+      <h3>La Ascensión</h3>
+      <p>My current job. I replace repetitive commercial work at a funeral plan company with nationwide operations. The application is internal, so there are no screenshots, only what it does.</p>
+    </div>
+    <ul class="asc-list" id="modules">
+      <li><span>Commission settlement</span></li>
+      <li><span>Contract separation</span></li>
+      <li><span>Agreement management</span></li>
+      <li><span>Call auditing</span></li>
+    </ul>
+    <p class="asc-foot" data-in>It connects to the call center’s phone platform. I also administer the database and move Power BI reports to a web application with Chart.js.</p>
+  </article>
+
+  <div class="pair grid">
+    <article class="pair-a" data-in>
+      <a class="shot" href="https://aro.jugo.workers.dev/" target="_blank" rel="noopener" data-open aria-label="Visit the Aro website"><img src="assets/work/aro.webp" width="1500" height="937" alt="Aro home page: the word Aro in black over a warped architectural grid" loading="lazy" data-drift></a>
+      <h3>Aro</h3>
+      <p>Website I developed for a custom software studio.</p>
+    </article>
+    <article class="pair-b" data-in style="--i:1">
+      <a class="shot" href="https://lemorita.com/" target="_blank" rel="noopener" data-open aria-label="Visit the Le Morita website"><img src="assets/work/lemorita.webp" width="1500" height="937" alt="Le Morita website: the headline Un espacio de calma y buen comer beside a photo of the café counter" loading="lazy" data-drift></a>
+      <h3>Le Morita</h3>
+      <p>HighBuilds client: a bakery and café in Bogotá. We also work with Glassitas, Javela Hermanos and RAC Ingeniería.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Method: the cat carries the delivery past every check -->
+<section class="method" id="method">
+  <div class="method-stage">
+    <h2 class="big">Nothing ships untested</h2>
+    <p class="method-lead">At HighBuilds I set up three Claude Code agents that plan, build and test every delivery, with a person at the end of the line.</p>
+    <ol class="stops" id="stops">
+      <li><h3>Planner</h3><p>Turns the request into a plan with a clear scope.</p></li>
+      <li><h3>Generator</h3><p>Writes the code, inside the rules I set.</p></li>
+      <li><h3>Evaluator</h3><p>Tests the delivery and sends back what fails.</p></li>
+      <li><h3>Human</h3><p>Reviews the result and has the last word.</p></li>
+    </ol>
+    <div class="cat" id="cat" aria-hidden="true">
+      <video src="assets/cat-walk.mp4" poster="assets/cat-poster.png" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
     </div>
   </div>
 </section>
 
-<!-- ============== BLACK TRANSITION ============== -->
-<section id="transition" aria-label="Statement">
-  <div class="tr-sticky">
-    <div class="tr-inner">
-      <p class="tr-line" id="trLine"></p>
-      <div class="tr-tag">Code · Data · Design</div>
-    </div>
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-img"><img src="assets/portrait.webp" width="700" height="701" alt="" loading="lazy" id="aboutImg"></div>
+  <div class="about-text">
+    <h2 class="script" id="hello">Hello!</h2>
+    <p class="about-lead" data-in>I’m Ángel, a Systems and Computing Engineer from Colombia. I build digital products where clean code, useful data and visual taste work together.</p>
+    <p data-in>I like cats, thoughtful interfaces and things that simply look and work beautifully.</p>
+    <p data-in>I also write about what I build, in Spanish:</p>
+    <ul class="reads" data-in>
+      <li><a class="link" lang="es" href="https://highbuilds.com/blog/chatbot-con-datos-de-tu-empresa/" target="_blank" rel="noopener">Cómo conectar un chatbot a la información de tu empresa sin que invente respuestas</a></li>
+      <li><a class="link" lang="es" href="https://highbuilds.com/blog/medir-retorno-anuncios/" target="_blank" rel="noopener">¿Tus anuncios venden o solo dan likes?</a></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============== ABOUT ============== -->
-<section id="about" class="section">
-  <div class="wrap about-grid">
-    <div class="about-portrait" id="aboutPortrait">
-      <img src="assets/portrait.png" alt="Illustrated side profile of Ángel Ortiz" loading="lazy">
-    </div>
-    <div class="about-copy" id="aboutCopy">
-      <span class="about-rule" aria-hidden="true"></span>
-      <h2 class="about-hello">
-        <span class="line"><span>Hello!</span></span>
-        <span class="line"><span>I'm Ángel Ortiz</span></span>
-      </h2>
-      <p class="about-lead"><span class="mask"><span>I'm a Systems and Computer Engineering professional from Colombia. I build digital products where clean code, useful data and visual taste work together.</span></span></p>
-      <p class="about-body"><span class="mask"><span>I like cats, thoughtful interfaces and things that simply look and work beautifully. My work lives between fullstack development, data, automation and design systems.</span></span></p>
-    </div>
-  </div>
-</section>
+<!-- Experience -->
+<section class="xp" id="experience">
+  <h2 class="big" data-lines><span class="mask"><span class="up">Experience</span></span></h2>
+  <ul class="rows">
+    <li data-in><h3>La Ascensión</h3><p>Mid-level data governance analyst</p><p>Sep 2026 – today</p></li>
+    <li data-in><h3>HighBuilds</h3><p>Co-founder: data, analytics and development</p><p>Dec 2025 – today</p></li>
+    <li data-in><h3>Medtronic</h3><p>Data governance intern</p><p>Jul 2025 – Feb 2026</p></li>
+    <li data-in><h3>SoPhIC</h3><p>Web developer and digital content coordinator, by project</p><p>2020 – today</p></li>
+  </ul>
 
-<!-- ============== WHAT I DO ============== -->
-<section id="capabilities" class="section">
-  <div class="wrap">
-    <div class="cap-head">
-      <h2 class="cap-title r">What I do</h2>
+  <div class="xp-more">
+    <div class="edu">
+      <h2 class="mid" data-in>Education</h2>
+      <ul>
+        <li data-in><strong>Universidad Católica de Colombia</strong> Systems and Computing Engineering, 2022–2026. My deep learning workshop there classified the tone and topics of about 7,500 posts with BERT. <a class="link" href="https://github.com/untildead/taller-nlp-precandidatos" target="_blank" rel="noopener">View the code</a></li>
+        <li data-in><strong>Matsuo-Iwasawa Lab, The University of Tokyo</strong> GCI World 2026, an intensive data science and AI program, April to July 2026.</li>
+        <li data-in><strong>Google, on Coursera</strong> Data Analytics Professional Certificate, 2026.</li>
+        <li data-in><strong>Centro Colombo Americano</strong> YES Bogotá!, B2-level English for the tech sector, 2025.</li>
+      </ul>
     </div>
-    <div class="cap-list">
-      <div class="cap-row r" tabindex="0">
-        <span class="num">01</span>
-        <div class="cap-body">
-          <span class="name">Fullstack Development</span>
-          <span class="detail">Interfaces, APIs and scalable web products.</span>
-        </div>
-        <div class="cap-tags"><span>React</span><span>Next</span><span>APIs</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">02</span>
-        <div class="cap-body">
-          <span class="name">Data Analysis</span>
-          <span class="detail">Cleaning, structuring and transforming raw information.</span>
-        </div>
-        <div class="cap-tags"><span>Python</span><span>Pandas</span><span>SQL</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">03</span>
-        <div class="cap-body">
-          <span class="name">Data Science</span>
-          <span class="detail">Models, insights and decision-oriented workflows.</span>
-        </div>
-        <div class="cap-tags"><span>Modeling</span><span>Insight</span><span>Prediction</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">04</span>
-        <div class="cap-body">
-          <span class="name">Marketing</span>
-          <span class="detail">Digital strategy, content systems and conversion thinking.</span>
-        </div>
-        <div class="cap-tags"><span>Strategy</span><span>Content</span><span>Growth</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">05</span>
-        <div class="cap-body">
-          <span class="name">Design Systems</span>
-          <span class="detail">Components, visual rules and consistent product language.</span>
-        </div>
-        <div class="cap-tags"><span>Tokens</span><span>Components</span><span>Scale</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">06</span>
-        <div class="cap-body">
-          <span class="name">Automations</span>
-          <span class="detail">Processes that save time and reduce repetitive work.</span>
-        </div>
-        <div class="cap-tags"><span>Workflows</span><span>Pipelines</span><span>Agents</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">07</span>
-        <div class="cap-body">
-          <span class="name">UX / UI</span>
-          <span class="detail">Clear flows, refined interfaces and interaction detail.</span>
-        </div>
-        <div class="cap-tags"><span>Interaction</span><span>Motion</span><span>Craft</span></div>
-      </div>
-      <div class="cap-row r" tabindex="0">
-        <span class="num">08</span>
-        <div class="cap-body">
-          <span class="name">Business Systems</span>
-          <span class="detail">Internal tools, dashboards and operational platforms.</span>
-        </div>
-        <div class="cap-tags"><span>Tools</span><span>Dashboards</span><span>Operations</span></div>
-      </div>
+    <div class="tools">
+      <h2 class="mid" data-in>What I work with</h2>
+      <dl>
+        <div data-in><dt>AI and automation</dt><dd>Claude Code, Codex, Claude API, MCP, prompt engineering, multi-agent workflows, RAG design</dd></div>
+        <div data-in><dt>Data and processes</dt><dd>Python, SQL, PostgreSQL, pandas, ETL, database administration, data quality and governance</dd></div>
+        <div data-in><dt>Apps and dashboards</dt><dd>Next.js, React, TypeScript, FastAPI, API integration, Chart.js, Power BI, Docker, Git</dd></div>
+        <div data-in><dt>Machine learning</dt><dd>Deep learning, NLP, BERT, scikit-learn, TensorFlow and Keras</dd></div>
+        <div data-in><dt>Languages</dt><dd>Native Spanish, English B2</dd></div>
+      </dl>
     </div>
   </div>
 </section>
+</main>
 
-<!-- ============== TOOLS MARQUEE ============== -->
-<section id="tools" aria-label="Technologies">
-  <div class="marquee-mask">
-    <div class="marquee" id="marquee"></div>
-  </div>
-</section>
-
-<!-- ============== PROJECTS ============== -->
-<section id="projects" class="section">
-  <canvas class="proj-smoke" id="projSmoke" aria-hidden="true"></canvas>
-  <div class="wrap">
-    <div class="proj-head">
-      <h2 class="cap-title r">Selected<br>Projects</h2>
-      <div class="proj-index r d1">Selected work<br>2025 — 2026</div>
-    </div>
-    <div class="proj-list">
-      <article class="proj-row r" data-preview="Medical Data Governance" data-preview-img="assets/preview-medical.png">
-        <span class="pnum">01</span>
-        <div class="proj-main">
-          <h3 class="ptitle">Medical Data Governance</h3>
-          <div class="proj-bottom">
-            <div class="proj-tags"><span>Data</span><span>Python</span><span>Automation</span></div>
-            <p class="proj-desc">A governance layer turning fragmented clinical data into trusted, auditable systems.</p>
-          </div>
-        </div>
-      </article>
-
-      <a class="proj-row proj-row--link r" href="https://aro-two.vercel.app" target="_blank" rel="noopener noreferrer"
-         data-preview="Aro Software Studio" data-preview-img="assets/preview-aro.png">
-        <span class="pnum">02</span>
-        <div class="proj-main">
-          <h3 class="ptitle">Aro Software Studio <span class="arrow" aria-hidden="true">↗</span></h3>
-          <div class="proj-bottom">
-            <div class="proj-tags"><span>Web</span><span>Brand</span><span>Frontend</span></div>
-            <p class="proj-desc">Identity and product surface for a studio building software with intent.</p>
-          </div>
-        </div>
-      </a>
-
-      <article class="proj-row proj-row--soon r" data-preview="In progress">
-        <span class="pnum">03</span>
-        <div class="proj-main">
-          <h3 class="ptitle">Currently in progress</h3>
-          <div class="proj-bottom">
-            <div class="proj-tags"><span>Case study</span></div>
-            <p class="proj-desc">A new case study is being built.</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj-row proj-row--soon r" data-preview="Next case study">
-        <span class="pnum">04</span>
-        <div class="proj-main">
-          <h3 class="ptitle">Next case study</h3>
-          <div class="proj-bottom">
-            <div class="proj-tags"><span>Soon</span></div>
-            <p class="proj-desc">More selected work will be added soon.</p>
-          </div>
-        </div>
-      </article>
+<!-- Contact: the same dots come back as the cat -->
+<footer class="end" id="contact">
+  <canvas class="ink" id="inkCat" aria-hidden="true"></canvas>
+  <div class="end-in">
+    <h2 class="script end-say" id="endSay"><span class="mask"><span class="up">Let’s build something</span></span> <span class="mask"><span class="up" style="--i:1">memorable</span></span></h2>
+    <div class="end-row">
+      <p data-in>Tell me which task your team is tired of repeating.</p>
+      <div class="end-links" data-in>
+        <a class="btn btn--paper" href="mailto:angel.ortiz102878@gmail.com">Write to me</a>
+        <button type="button" class="link" id="copyBtn" data-mail="angel.ortiz102878@gmail.com">Copy my email</button>
+        <a class="link" href="https://www.linkedin.com/in/angel0rtiz" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link" href="https://github.com/untildead" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </div>
-  <div class="proj-preview" id="projPreview" aria-hidden="true">
-    <img id="projPreviewImg" alt="">
-    <div class="ph"><span id="projPreviewLabel">Preview</span></div>
+  <div class="end-cat" id="endCat"><img src="assets/cat.webp" width="1920" height="660" alt="A black and white cat asleep, resting its chin on a tattooed hand" loading="lazy"></div>
+  <div class="end-foot">
+    <p>Made with curiosity, systems and feeling.</p>
+    <button type="button" class="link" id="motionBtn">Calm the motion</button>
+    <a class="link" href="#top">Back to top</a>
   </div>
-</section>
-
-<!-- ============== PHILOSOPHY ============== -->
-<section id="philosophy" aria-label="Philosophy">
-  <div class="wrap">
-    <div class="eyebrow phil-eyebrow r">Philosophy / 哲学</div>
-    <h2 class="phil-statement" id="philStatement">
-      <span class="pline">I don't build generic websites.</span>
-      <span class="pline">I build <em>visual systems</em> <span class="muted">with intention, rhythm and structure.</span></span>
-    </h2>
-    <div class="phil-foot r d2">
-      <span>No templates · No noise</span>
-      <span>Authored, not assembled</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============== CONTACT ============== -->
-<section id="contact" class="section">
-  <div class="wrap">
-    <div class="eyebrow contact-eyebrow r">Contact / 連絡</div>
-    <h2 class="contact-cta r d1">Let's build something <em>memorable.</em></h2>
-    <p class="contact-sub r d2">Leave your email and I'll get in touch. Open to thoughtful collaborations, digital products and creative systems.</p>
-
-    <form class="contact-form r d2" id="contactForm" novalidate>
-      <label class="sr-only" for="emailInput">Your email address</label>
-      <input type="email" id="emailInput" name="email" inputmode="email" autocomplete="email"
-             placeholder="you@email.com" required aria-describedby="contactStatus">
-      <button type="submit" class="contact-send">
-        <span>Get in touch</span>
-        <span class="arr" aria-hidden="true">↗</span>
-      </button>
-    </form>
-    <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
-
-    <div class="contact-links r d3">
-      <a class="c-link" href="mailto:angel.ortiz102878@gmail.com">
-        <span class="k">Email</span><span class="v">angel.ortiz102878@gmail.com <span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="c-link" href="https://github.com/untildead" target="_blank" rel="noopener">
-        <span class="k">GitHub</span><span class="v">@untildead <span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="c-link" href="https://www.linkedin.com/in/angel0rtiz" target="_blank" rel="noopener">
-        <span class="k">LinkedIn</span><span class="v">in/angel0rtiz <span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============== CLOSING ============== -->
-<footer id="closing">
-  <div class="closing-top">
-    <div class="closing-phrase" id="closingPhrase">
-      <span class="cl-line"><span>Made with curiosity,</span></span>
-      <span class="cl-line"><span>systems &amp; feeling.</span></span>
-    </div>
-  </div>
-  <div class="closing-img r">
-    <img src="assets/closing.png" alt="A cat resting against a tattooed hand" loading="lazy">
-  </div>
-  <div class="closing-foot">
-    <span>Ángel Ortiz — Portfolio</span>
-    <span>Built with care</span>
-    <button class="to-top" id="toTop" type="button">↑ Back to top</button>
-  </div>
+  <p class="sr" role="status" id="status"></p>
 </footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
