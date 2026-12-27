@@ -127,22 +127,94 @@
   addEventListener('pointermove', (e) => {
     const speed = Math.hypot(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY;
     if (calm) return;
+    gaze.tx = e.clientX / innerWidth - .5; gaze.ty = e.clientY / innerHeight - .5; wake();
     const force = Math.min(.22, speed / 160);
     if (face && face.ready && face.seen) face.poke(e.clientX, e.clientY, force);
     if (purr && purr.ready && purr.seen) purr.poke(e.clientX, e.clientY, force);
   }, { passive: true });
 
+  /* ---------- The walking cat: twelve drawings, moved by distance, not by time ----------
+     A planted paw slides back .0325 of the cat's width per drawing, so changing
+     drawing every .0325 of travel keeps every paw still on the ground. */
+  const cat = (() => {
+    const cv = $('#walk'), g = cv.getContext('2d'), sheet = new Image();
+    const N = 12, COLS = 4, STEP = .0325, c = { aim: 0, seen: false, ready: false };
+    let W = 0, H = 0, w = 0, h = 0, dpr = 1, x = null, face = 1, walked = 0;
+    const rnd = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+    c.size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      if (!c.ready) return;
+      w = H / .5; h = w * (sheet.height / 3) / (sheet.width / COLS); x = null; c.draw(0);
+    };
+    const paw = (px, py, s, dir) => {
+      g.beginPath(); g.ellipse(px, py, s, s * .5, 0, 0, 7); g.fill();
+      [[.75, -.62], [1.25, -.24], [1.25, .24], [.75, .62]].forEach(([a, b]) => {
+        g.beginPath(); g.ellipse(px + a * s * dir * 1.15, py + b * s * .95, s * .36, s * .2, 0, 0, 7); g.fill();
+      });
+    };
+    c.draw = (dt) => {
+      if (!c.ready || !W) return false;
+      const from = -w * .5, goal = calm ? W * .5 - w * .5 : from + c.aim * (W - w * .52);
+      if (x === null) x = goal;
+      const was = x; x += (goal - x) * Math.min(1, dt / 130);
+      if (Math.abs(goal - x) < .3) x = goal;
+      const d = x - was;
+      if (Math.abs(d) > .12) { face = d > 0 ? 1 : -1; walked += Math.abs(d); }
+      const pose = calm ? 0 : Math.floor(walked / (w * STEP)) % N, ground = H - w * .035;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      g.fillStyle = '#0c0b0a';
+      const gap = w * STEP * 6;                        // one print every half stride
+      if (!calm) for (let k = 0, px = gap * .5; px < x + w * .3; k++, px += gap) {
+        g.globalAlpha = .82 * clamp((x + w * .3 - px) / (w * .12));
+        paw(px, ground + (k % 2 ? w * .008 : -w * .016), w * .0125, 1);
+      }
+      for (let i = 0; i < 260; i++) {                  // shadow, stippled like the portrait
+        const a = rnd(i) * 6.283, q = Math.sqrt(rnd(i + 400));
+        g.globalAlpha = .75 * (1 - q * .75);
+        g.beginPath(); g.arc(x + w * (.6 + Math.cos(a) * q * .34), ground + Math.sin(a) * q * w * .02, w * .0021 + .25, 0, 7); g.fill();
+      }
+      g.globalAlpha = 1;
+      const fw = sheet.width / COLS, fh = sheet.height / 3;
+      g.save(); g.translate(x + w / 2, ground - h + w * .006); g.scale(face, 1);
+      g.drawImage(sheet, pose % COLS * fw, Math.floor(pose / COLS) * fh, fw, fh, -w / 2, 0, w, h);
+      g.restore();
+      return x !== goal;
+    };
+    const near = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      near.disconnect(); sheet.onload = () => { c.ready = true; c.size(); wake(); }; sheet.src = 'assets/cat-walk.webp';
+    }, { rootMargin: '1800px' });
+    near.observe(cv);
+    new IntersectionObserver((es) => { c.seen = es[es.length - 1].isIntersecting; if (c.seen) wake(); }).observe(cv);
+    return c;
+  })();
+
   /* ---------- Scroll choreography ---------- */
   const head = $('#head'), eyes = $('#eyes'), lid = $('#lid'), eyesVid = $('video', lid);
   const sayA = $('.eyes-say--a'), sayB = $('.eyes-say--b');
   const drifts = $$('[data-drift]'), merge = $('#merge'), modules = $$('#modules li');
-  const method = $('#method'), cat = $('#cat'), catVid = $('video', cat), stops = $$('#stops li');
+  const method = $('#method'), stops = $$('#stops li');
   const aboutImg = $('#aboutImg');
+  /* the eyes and the drop of ink trail the pointer */
+  const gaze = { x: 0, y: 0, tx: 0, ty: 0, px: 0, py: 0 }, peek = $('#peek');
+  function look() {
+    if (calm) return false;
+    gaze.x += (gaze.tx - gaze.x) * .08; gaze.y += (gaze.ty - gaze.y) * .08;
+    gaze.px += (lx - gaze.px) * .2; gaze.py += (ly - gaze.py) * .2;
+    eyesVid.style.transform = `translate(${(gaze.x * 2.6).toFixed(2)}%, ${(gaze.y * 1.6).toFixed(2)}%)`;
+    peek.style.transform = `translate(${gaze.px.toFixed(1)}px, ${gaze.py.toFixed(1)}px)`;
+    return Math.abs(gaze.tx - gaze.x) + Math.abs(gaze.ty - gaze.y) > .002 || Math.abs(lx - gaze.px) + Math.abs(ly - gaze.py) > .5;
+  }
+  $$('.shot').forEach((s) => {
+    s.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { gaze.px = e.clientX; gaze.py = e.clientY; peek.classList.add('is-on'); } });
+    s.addEventListener('pointerleave', () => peek.classList.remove('is-on'));
+  });
   const play = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
   /* 0 when the element's top meets the bottom of the screen, 1 when its bottom leaves the top */
   const through = (r, vh) => clamp((vh - r.top) / (vh + r.height));
   const pinned = (r, vh) => clamp(-r.top / Math.max(1, r.height - vh));
-  let lastY = scrollY, catStop = 0;
+  let lastY = scrollY;
 
   function onScroll() {
     const vh = innerHeight, vw = innerWidth, y = scrollY, dy = y - lastY;
@@ -174,16 +246,10 @@
     });
     r = method.getBoundingClientRect();
     if (near(r)) {
-      const p = pinned(r, vh), w = cat.offsetWidth;
-      const x = -w * .55 + p * (vw - w * .5);
-      cat.style.transform = `translateX(${x.toFixed(1)}px)`;
+      const p = pinned(r, vh);
+      cat.aim = p;
       const nose = p * 1.06, phone = vw <= 700;
       stops.forEach((li, i) => li.classList.toggle('on', nose > (phone ? .06 + i * .24 : .04 + i * .25)));
-      if (Math.abs(dy) > .5) {
-        cat.classList.toggle('is-back', dy < 0);
-        if (catVid.paused) play(catVid);
-        clearTimeout(catStop); catStop = setTimeout(() => catVid.pause(), 260);
-      }
     }
     r = aboutImg.getBoundingClientRect();
     if (near(r)) aboutImg.style.transform = `translateY(${((1 - through(r, vh)) * 9).toFixed(2)}%)`;
@@ -210,15 +276,17 @@
       purrOrder += ((calm ? 1 : span(shown, -.25, .62)) - purrOrder) * k;
       purrPaint += ((calm ? 1 : ease(span(shown, .8, 1.06))) - purrPaint) * k;
       const paint = purrPaint;
-      purr.order = purrOrder; purr.alpha = 1 - paint * .85;
+      purr.order = purrOrder; purr.alpha = 1 - paint;
       catImg.style.opacity = paint.toFixed(3);
       purr.draw(now); live = live || !calm;
     }
+    if (cat.seen && cat.draw(dt)) live = true;
+    if (look()) live = true;
     if (live) wake();
   }
   const mark = () => { dirty = true; wake(); };
   addEventListener('scroll', mark, { passive: true });
-  function resize() { [face, purr].forEach((f) => { if (f && f.ready) f.size(); }); mark(); }
+  function resize() { [face, purr].forEach((f) => { if (f && f.ready) f.size(); }); cat.size(); mark(); }
   addEventListener('resize', resize);
   new ResizeObserver(resize).observe(hero);
   new ResizeObserver(resize).observe(end);
@@ -250,6 +318,14 @@
 
   new IntersectionObserver((es) => { if (es[0].isIntersecting && !calm) play(eyesVid); else eyesVid.pause(); }).observe(lid.parentElement);
 
+  /* where am I: a dot under the current section */
+  const links = $$('.head nav a');
+  const here = new IntersectionObserver((es) => es.forEach((e) => {
+    const a = links.find((l) => l.hash === '#' + e.target.id);
+    if (e.isIntersecting) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  links.forEach((l) => here.observe($(l.hash)));
+
   /* ---------- Small controls ---------- */
   const status = $('#status'), copyBtn = $('#copyBtn'), motionBtn = $('#motionBtn');
   copyBtn.addEventListener('click', () => {
@@ -263,8 +339,8 @@
   motionBtn.addEventListener('click', () => {
     calm = !calm; root.classList.toggle('calm', calm);
     try { localStorage.setItem('motion', calm ? 'calm' : 'full'); } catch (e) {}
-    [lid, sayA, sayB, cat, aboutImg, ...drifts, ...modules.map((m) => m.firstElementChild)].forEach((el) => el.removeAttribute('style'));
-    if (calm) { catVid.pause(); eyesVid.pause(); catImg.style.opacity = 1; }
+    [lid, sayA, sayB, eyesVid, aboutImg, ...drifts, ...modules.map((m) => m.firstElementChild)].forEach((el) => el.removeAttribute('style'));
+    if (calm) { eyesVid.pause(); catImg.style.opacity = 1; }
     label(); resize(); end.scrollIntoView({ block: 'end' });
   });
 

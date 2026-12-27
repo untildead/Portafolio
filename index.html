@@ -171,14 +171,12 @@
     <h2 class="big">Nothing ships untested</h2>
     <p class="method-lead">At HighBuilds I set up three Claude Code agents that plan, build and test every delivery, with a person at the end of the line.</p>
     <ol class="stops" id="stops">
-      <li><h3>Planner</h3><p>Turns the request into a plan with a clear scope.</p></li>
-      <li><h3>Generator</h3><p>Writes the code, inside the rules I set.</p></li>
-      <li><h3>Evaluator</h3><p>Tests the delivery and sends back what fails.</p></li>
-      <li><h3>Human</h3><p>Reviews the result and has the last word.</p></li>
+      <li><h3>Planner<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13.5c2.2 1.6 3.7 3.4 5 6C11.300 12.500 15.500 7 21.500 3"/></svg></h3><p>Turns the request into a plan with a clear scope.</p></li>
+      <li><h3>Generator<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13.5c2.2 1.6 3.7 3.4 5 6C11.300 12.500 15.500 7 21.500 3"/></svg></h3><p>Writes the code, inside the rules I set.</p></li>
+      <li><h3>Evaluator<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13.5c2.2 1.6 3.7 3.4 5 6C11.300 12.500 15.500 7 21.500 3"/></svg></h3><p>Tests the delivery and sends back what fails.</p></li>
+      <li><h3>Human<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13.5c2.2 1.6 3.7 3.4 5 6C11.300 12.500 15.500 7 21.500 3"/></svg></h3><p>Reviews the result and has the last word.</p></li>
     </ol>
-    <div class="cat" id="cat" aria-hidden="true">
-      <video src="assets/cat-walk.mp4" poster="assets/cat-poster.png" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
-    </div>
+    <canvas class="walk" id="walk" aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -254,6 +252,7 @@
   </div>
   <p class="sr" role="status" id="status"></p>
 </footer>
+<div class="peek" id="peek" aria-hidden="true">Visit</div>
 <script src="script.js"></script>
 </body>
 </html>

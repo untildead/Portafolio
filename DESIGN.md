@@ -22,7 +22,9 @@ dataset) become his portrait. If that number changes in the CV, change it in
 | Hero | Dots settle into the portrait. A fast pointer scatters them and they heal. "Make a mess" undoes the drawing. Scrolling away scatters it too. |
 | Eyes | The band opens like an eyelid while the sentence closes in. |
 | Medtronic | Three versions of one contact merge into a clean record. |
-| Method | The cat walks past each check as you scroll, and turns round when you scroll back. |
+| Method | The cat walks past each check as you scroll, and turns round when you scroll back. It is twelve transparent drawings (`assets/cat-walk.webp`) changed by distance, so planted paws stay still. It leaves ink prints and each check it passes gets a tick. |
+| Edges | Black meets paper through a halftone, the same dots as the portrait. |
+| Pointer | The eyes follow it; over a project it becomes a drop of ink that says Visit. |
 | Contact | The dots return, form the cat, and the painting appears. |
 
 Visitors who ask for reduced motion get the calm version: same content, soft
